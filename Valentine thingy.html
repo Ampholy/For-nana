@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine, Nana?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #ffcccc; /* Soft red background */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            color: #e63946;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        .image-container {
+            width: 100%;
+            margin: 25px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        /* REPLACE THE SOURCE BELOW WITH YOUR DIRECT IMAGE LINK */
+        .valentine-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        .btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: none;
+            font-size: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .yes-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .no-btn {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        .response-message {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            color: #e63946;
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            border-left: 5px solid #e63946;
+        }
+        
+        /* Flowers and kisses celebration styles */
+        .celebration-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+        
+        .celebration-item {
+            position: absolute;
+            font-size: 28px;
+            animation: floatUp 3s linear forwards;
+        }
+        
+        .flower {
+            color: #e63946;
+        }
+        
+        .kiss {
+            color: #ff6b9d;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        footer {
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Celebration container for flowers and kisses -->
+    <div class="celebration-container" id="celebrationContainer"></div>
+    
+    <div class="container">
+        <h1>Will you be my Valentine, Nana?</h1>
+
+        <div class="image-container">
+            <!-- REPLACE THE SRC BELOW WITH YOUR DIRECT IMAGE LINK -->
+            <img src="https://img.freepik.com/premium-vector/cute-cartoon-teddy-bear-watercolor-hand-draw_118325-1676.jpg" alt="Teddy bear with a rose" class="valentine-image">
+        </div>
+
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="btn no-btn" id="noBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="response-message" id="responseMessage">
+            Ungowakwam wena! & I Love you😘
+        </div>
+
+        <footer>
+            <p>Made with <i class="fas fa-heart" style="color:#e63946;"></i> for you baby.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const responseMessage = document.getElementById('responseMessage');
+            let noClickCount = 0;
+
+            // Function to create celebration items (flowers and kisses)
+            function createCelebration() {
+                const celebrationContainer = document.getElementById('celebrationContainer');
+                celebrationContainer.style.display = 'block';
+                
+                // Create 25 celebration items
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(() => {
+                        const item = document.createElement('div');
+                        item.className = 'celebration-item';
+                        
+                        // Alternate between flowers and kisses
+                        if (i % 2 === 0) {
+                            item.classList.add('flower');
+                            item.innerHTML = '🌸';
+                        } else {
+                            item.classList.add('kiss');
+                            item.innerHTML = '😘';
+                        }
+                        
+                        // Random position
+                        item.style.left = Math.random() * 100 + 'vw';
+                        item.style.fontSize = (20 + Math.random() * 25) + 'px';
+                        
+                        // Random animation duration
+                        const duration = 2 + Math.random() * 2;
+                        item.style.animationDuration = duration + 's';
+                        
+                        celebrationContainer.appendChild(item);
+                        
+                        // Remove after animation completes
+                        setTimeout(() => {
+                            if (item.parentNode === celebrationContainer) {
+                                item.remove();
+                            }
+                        }, duration * 1000);
+                    }, i * 120); // Stagger the creation
+                }
+                
+                // Stop creating after 3 seconds
+                setTimeout(() => {
+                    celebrationContainer.innerHTML = '';
+                    celebrationContainer.style.display = 'none';
+                }, 4000);
+            }
+
+            // YES Button: Shows the final message with celebration
+            yesBtn.addEventListener('click', function() {
+                // Create celebration flowers and kisses
+                createCelebration();
+                
+                // Show the response message after a short delay
+                setTimeout(function() {
+                    responseMessage.style.display = 'block';
+                    yesBtn.style.display = 'none';
+                    noBtn.style.display = 'none';
+                }, 1500); // Wait for celebration to start first
+            });
+
+            // NO Button: Makes YES button grow
+            noBtn.addEventListener('click', function() {
+                noClickCount++;
+                
+                // Increase the size of the YES button
+                const currentScale = 1 + (noClickCount * 0.3);
+                yesBtn.style.transform = `scale(${currentScale}) translateY(-5px)`;
+                
+                // Move button if it gets too large to click
+                if (noClickCount > 4) {
+                    noBtn.style.position = 'absolute';
+                    const x = Math.random() * 80 + 10;
+                    const y = Math.random() * 80 + 10;
+                    noBtn.style.left = x + '%';
+                    noBtn.style.top = y + '%';
+                }
+                
+                // Automatically click YES after many NOs
+                if (noClickCount >= 8) {
+                    setTimeout(() => yesBtn.click(), 300);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
